@@ -1,43 +1,38 @@
+# The notes moved to https://lawrencewu.net/til/ (lawwu/lawrencewu-net,
+# apps/blog/til/). This site now publishes only redirect stubs to them:
+# scripts/build_redirect_site.py writes one per note plus index, 404 and feed,
+# and this job force-pushes them to gh-pages.
 on:
   workflow_dispatch:
   push:
     branches: main
 
-name: Quarto Publish
-env:
-  UV_SYSTEM_PYTHON: 1
-  
+name: Publish redirects to lawrencewu.net/til
+
+permissions: {}
+
 jobs:
-  build-deploy:
+  publish:
     runs-on: ubuntu-latest
     permissions:
       contents: write
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
-
-      - name: Install uv
-        uses: astral-sh/setup-uv@v5
         with:
-            enable-cache: true
-          
-      - name: "Set up Python"
-        uses: actions/setup-python@v5
-        with:
-          python-version-file: ".python-version"
+          persist-credentials: false
 
-      - name: Install dependencies
-        run: |
-          uv pip install jupyter
-          # If you have a requirements.txt file, uncomment the following line
-          # uv pip install -r requirements.txt
+      - name: Build the redirect site
+        run: python3 scripts/build_redirect_site.py "$RUNNER_TEMP/site"
 
-      - name: Set up Quarto
-        uses: quarto-dev/quarto-actions/setup@v2
-
-      - name: Render and Publish
-        uses: quarto-dev/quarto-actions/publish@v2
-        with:
-          target: gh-pages
+      - name: Push to gh-pages
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cd "$RUNNER_TEMP/site"
+          git init -q -b gh-pages
+          git add -A
+          git -c user.name="github-actions[bot]" \
+              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -q -m "Redirect to lawrencewu.net/til"
+          git push -q -f "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" gh-pages

@@ -1,5 +1,11 @@
 # Lawrence Wu's TIL
 
+> **Moved.** These notes now live at <https://lawrencewu.net/til/>, at the same
+> paths, and are maintained in [lawwu/lawrencewu-net](https://github.com/lawwu/lawrencewu-net)
+> under `apps/blog/til/`. This repository is kept for history: its GitHub Pages
+> site (lawwu.github.io/til/) now only redirects there, built by
+> `scripts/build_redirect_site.py`. Add new notes in the blog, not here.
+
 Finally got around to creating a TIL. Was inspired by the prolific [Simon Willison's TIL](https://til.simonwillison.net/).
 
 I'm using Quarto and host this on Github Pages. Was pretty easy to get started. Just need to install Quarto and I was off and running.
