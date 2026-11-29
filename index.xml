@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+<channel>
+<title>til</title>
+<link>https://lawrencewu.net/til/</link>
+<description>Lawrence Wu's Today I Learned has moved to lawrencewu.net/til.</description>
+<item>
+<title>TIL has moved to lawrencewu.net/til</title>
+<link>https://lawrencewu.net/til/</link>
+<guid isPermaLink="false">til-moved-2026-11</guid>
+<pubDate>Sun, 29 Nov 2026 16:10:31 +0000</pubDate>
+<description>The notes now live at https://lawrencewu.net/til/. The new feed is https://lawrencewu.net/til/index.xml.</description>
+</item>
+</channel>
+</rss>
